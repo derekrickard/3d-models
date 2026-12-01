@@ -11,12 +11,12 @@
 /* Keep the viewer independent of the taller configurator sidebar. */
 .layout{align-items:start}.stage{align-self:start;width:100%}.canvas{flex:none;width:100%;height:clamp(400px,65vh,780px)}model-viewer{width:100%;height:100%;min-height:0}.stage:fullscreen,.stage.expanded{align-self:stretch}.stage:fullscreen .canvas,.stage.expanded .canvas{flex:1;min-height:0;height:auto}.stage:fullscreen model-viewer,.stage.expanded model-viewer{height:100%;min-height:0}@media(max-width:850px){.canvas{height:clamp(350px,55vh,650px)}.stage:fullscreen .canvas,.stage.expanded .canvas{height:auto}}
 
-/* Both tabs occupy the same sidebar footprint. */
-.details{display:block;padding:18px;min-width:0;height:548px;overflow:hidden;display:flex;flex-direction:column}
+/* Both tabs share a taller minimum footprint; content may expand without internal scrolling. */
+.details{display:block;padding:18px;min-width:0;min-height:620px;height:auto;overflow:visible;display:flex;flex-direction:column}
 .panel-tabs{display:grid;grid-template-columns:1.15fr 1fr;gap:4px;padding:3px;background:#101113;border:1px solid var(--line);border-radius:9px;margin-bottom:15px;flex:none}
 .panel-tabs button{border:1px solid transparent;background:transparent;padding:8px 3px;font-size:12px;white-space:nowrap;color:var(--muted)}
 .panel-tabs button[aria-selected=true]{background:#34302a;color:var(--accent);border-color:#88704e}
-.details [role=tabpanel]{flex:1;min-height:0;overflow:auto;scrollbar-width:thin}
+.details [role=tabpanel]{flex:1;min-height:0;overflow:visible}
 .details [hidden]{display:none!important}
 .config{margin:0;padding:0;border:0}.config h2{font-size:18px;margin:4px 0}.config .intro-note{margin:3px 0 8px;font-size:12px}.config fieldset{margin:10px 0}.config legend{margin-bottom:5px}.choices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}.choice{flex-direction:column;justify-content:center;gap:4px;padding:6px 2px;font-size:11px;min-width:0}.choice .dot{width:18px;height:18px}.config #restore{padding:7px;margin-top:3px;font-size:12px}.config #config-status{font-size:11px;margin:5px 0}.details .note{margin-top:15px}
 @media(max-width:850px){.details{height:auto;min-height:0;overflow:visible}.details [role=tabpanel]{overflow:visible}.choices{grid-template-columns:repeat(3,minmax(0,1fr))}#details-panel,#customize-panel{min-height:420px}}
