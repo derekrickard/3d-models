@@ -9,26 +9,26 @@
 </style>
 </head>
 <body>
-<header><div class="brand">DESIGN STUDIO</div><span class="eyebrow">3D collection / 01</span></header>
+<header><div class="brand">DESIGN STUDIO</div><span class="eyebrow">Collection / 01</span></header>
 <main>
-<div class="intro"><div class="eyebrow">Bass cabinet · Concept design</div><h1>610 Bass Cabinet</h1><p class="muted">Vintage Sunn & Ampeg inspired styling.</p></div>
+<div class="intro"><div class="eyebrow">Bass cabinet · Design Concept</div><h1>610 Bass Cabinet</h1><p class="muted">Inspired by Sunn / Fender / Ampeg.</p></div>
 <div class="layout">
 <section class="stage" id="stage" aria-label="Interactive model viewer">
-<div class="canvas"><span class="stage-label">360° / INTERACTIVE VIEW</span>
+<div class="canvas"><span class="stage-label">360° / VIEW</span>
 <model-viewer id="viewer" src="./models/610-bass-cab.glb" alt="Six-speaker bass cabinet with black Tolex, silver grille and metal corners" camera-controls auto-rotate rotation-per-second="15deg" ar environment-image="neutral" tone-mapping="neutral" exposure="1.2" shadow-intensity="0.8" shadow-softness="0.8" camera-orbit="0deg 75deg 105%" touch-action="pan-y"></model-viewer>
 <div id="status" class="status" role="status">Loading 3D model…</div></div>
 <div class="toolbar"><button id="rotate" aria-pressed="true">Pause rotation</button><button id="reset">Reset view</button><button id="full">Fullscreen</button><span class="spacer"></span><label>Lighting <select id="lighting"><option value="studio">Studio</option><option value="soft">Soft</option><option value="bright">Bright</option></select></label></div>
 <p class="hint">Drag to rotate · Scroll or pinch to zoom · Shift-drag to pan</p>
 </section>
-<aside class="details"><div class="eyebrow">Design details</div><h2>Vintage Sunn + Ampeg Cabinet Styling</h2>
-<div class="spec"><small>Configuration</small><strong>6 × 10″ bass cabinet</strong></div>
-<div class="spec"><small>Cabinet finish</small><strong><span class="swatch" style="background:#202020"></span>Black textured Tolex</strong></div>
-<div class="spec"><small>Grille</small><strong><span class="swatch" style="background:#b1b1b1"></span>Silver &amp; black weave</strong></div>
+<aside class="details"><div class="eyebrow">Design details</div><h2>Fender Form Factor + Sunn Colorway + Ampeg Construction</h2>
+<div class="spec"><small>Configuration</small><strong>6 × 10″ bass cabinet, isolated 210 chambers, infinite baffle</strong></div>
+<div class="spec"><small>Cabinet finish</small><strong><span class="swatch" style="background:#202020"></span>Sunn style tolex</strong></div>
+<div class="spec"><small>Grille</small><strong><span class="swatch" style="background:#b1b1b1"></span>Sunn mesh black/silver</strong></div>
 <div class="spec"><small>Corner protection</small><strong><span class="swatch" style="background:#c5c5c5"></span>Nickel-plated steel</strong></div>
-<div class="spec"><small>Handles</small><strong><span class="swatch" style="background:#333"></span>Black powder-coated finish</strong></div>
+<div class="spec"><small>Handles</small><strong><span class="swatch" style="background:#333"></span>Black powder-coated steel</strong></div>
 <p class="note">Digital design created in OpenSCAD, with materials and surface finishes developed in Blender.</p></aside>
 </div></main>
-<footer>Interactive 3D collection · Powered by <a href="https://modelviewer.dev/">Model Viewer</a></footer>
+<footer>Collection · Powered by <a href="https://modelviewer.dev/">Model Viewer</a></footer>
 <script>
 const v=document.querySelector('#viewer'),stage=document.querySelector('#stage'),rotate=document.querySelector('#rotate'),full=document.querySelector('#full'),status=document.querySelector('#status');
 let initial=null;
