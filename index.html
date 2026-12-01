@@ -4,7 +4,7 @@
 		<meta charset="utf-8">
 			<meta name="viewport" content="width=device-width, initial-scale=1">
 				<title>610 Bass Cabinet | Design Studio</title>
-				<script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.4.0/model-viewer.min.js"/>
+				<script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.4.0/model-viewer.min.js"></script>
 				<style>
 :root{color-scheme:dark;--bg:#101113;--panel:#191b1e;--line:#33363a;--muted:#a9adb3;--accent:#e4c18b}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#f4f2ee;font:15px/1.5 system-ui,sans-serif}button,select,a{font:inherit}button,select{color:inherit;background:#24262a;border:1px solid #414449;border-radius:7px;padding:9px 13px;cursor:pointer}button:hover,select:hover{border-color:var(--accent)}button[aria-pressed=true]{color:var(--accent);border-color:#88704e}button:focus-visible,select:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}header,main,footer{max-width:1440px;margin:auto;padding-inline:clamp(16px,4vw,56px)}header{display:flex;align-items:center;justify-content:space-between;padding-block:22px;border-bottom:1px solid var(--line)}.brand{font-weight:750;letter-spacing:.16em;font-size:13px}.eyebrow{color:var(--accent);font-size:11px;letter-spacing:.19em;text-transform:uppercase;font-weight:700}.muted{color:var(--muted)}main{padding-block:32px}.intro{margin-bottom:22px}h1{font-size:clamp(32px,5vw,56px);letter-spacing:-.045em;line-height:1.05;margin:8px 0}p{margin:8px 0}.layout{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:20px}.stage{position:relative;background:#25272b;border:1px solid var(--line);border-radius:14px;overflow:hidden;min-width:0;display:flex;flex-direction:column}.canvas{position:relative;flex:1;min-height:0;background:radial-gradient(ellipse at 50% 38%,#66686b 0%,#393b3e 52%,#242629 100%)}model-viewer{display:block;width:100%;height:clamp(400px,65vh,780px);--progress-bar-color:var(--accent);--poster-color:transparent}.stage-label{position:absolute;top:18px;left:18px;pointer-events:none;z-index:1;color:#eee;font-size:11px;letter-spacing:.14em}.status{position:absolute;bottom:18px;left:18px;right:18px;text-align:center;color:#eee;pointer-events:none}.toolbar{display:flex;align-items:center;flex-wrap:wrap;gap:8px;padding:12px;background:#191b1e;border-top:1px solid var(--line)}.toolbar label{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:12px}.toolbar .spacer{flex:1}.details{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:22px}.details h2{font-size:18px;margin:5px 0 12px}.spec{padding:13px 0;border-bottom:1px solid var(--line)}.spec small{display:block;color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.09em}.spec strong{font-weight:550}.swatch{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:7px;border:1px solid #777}.details .note{font-size:13px;color:var(--muted);margin-top:20px}.hint{padding:10px 14px;color:var(--muted);font-size:12px;background:#191b1e;margin:0}.stage:fullscreen{border:0;border-radius:0;width:100%;height:100%;background:var(--bg)}.stage:fullscreen model-viewer,.stage.expanded model-viewer{height:100%}.stage.expanded{position:fixed;inset:0;z-index:100;border-radius:0}.stage:fullscreen .canvas,.stage.expanded .canvas{flex:1}footer{padding-block:16px 30px;color:var(--muted);font-size:12px}a{color:var(--accent)}@media(max-width:850px){.layout{grid-template-columns:1fr}.details{display:grid;grid-template-columns:1fr 1fr;gap:0 18px}.details h2,.details .eyebrow,.details .note{grid-column:1/-1}model-viewer{height:55vh;min-height:350px}.toolbar .spacer{display:none}}@media(max-width:420px){.details{display:block}.brand{letter-spacing:.08em}.toolbar button{padding:8px;font-size:13px}}
 
@@ -53,14 +53,14 @@
 						<section class="stage" id="stage" aria-label="Interactive model viewer">
 							<div class="canvas">
 								<span class="stage-label">INTERACTIVE VIEW</span>
-								<model-viewer id="viewer" src="./models/610-bass-cab.glb" alt="Six-speaker bass cabinet with black Tolex, silver grille and metal corners" camera-controls auto-rotate rotation-per-second="15deg" ar environment-image="neutral" tone-mapping="neutral" exposure="0.9" shadow-intensity="0.4" shadow-softness="1.0" camera-orbit="0deg 75deg 105%" interpolation-decay="150" touch-action="pan-y"/>
+								<model-viewer id="viewer" src="./models/610-bass-cab.glb" alt="Six-speaker bass cabinet with black Tolex, silver grille and metal corners" camera-controls auto-rotate rotation-per-second="15deg" ar environment-image="neutral" tone-mapping="neutral" exposure="0.9" shadow-intensity="0.4" shadow-softness="1.0" camera-orbit="0deg 75deg 105%" interpolation-decay="150" touch-action="pan-y" interaction-prompt="none"></model-viewer>
 								<div id="status" class="status" role="status">Loading 3D model…</div>
 							</div>
 							<div class="toolbar">
 								<button id="rotate" aria-pressed="true">Pause rotation</button>
 								<button id="reset">Reset view</button>
 								<button id="full">Fullscreen</button>
-								<label>View <select id="camera-view" aria-label="Preset camera view" disabled><option value="" selected>Free orbit< option><option value="threequarter">Three-quarter</option>
+								<label>View <select id="camera-view" aria-label="Preset camera view" disabled><option value="" selected>Free orbit</option><option value="threequarter">Three-quarter</option>
 									<option value="front">Front</option>
 									<option value="rear">Rear</option>
 									<option value="left">Left side</option>
@@ -68,10 +68,10 @@
 									<option value="top">Top</option>
 								</select>
 							</label>
-							<span class="spacer"/>
+							<span class="spacer"></span>
 							<label>Lighting <select id="lighting">
 									<option value="studio">Studio</option>
-									<option value="soft" selected>Soft< option><option value="bright">Bright</option>
+									<option value="soft" selected>Soft</option><option value="bright">Bright</option>
 								</select>
 							</label>
 						</div>
@@ -92,37 +92,37 @@
 							<div class="spec">
 								<small>Cabinet finish</small>
 								<strong data-spec="tolex" data-original="Black textured Tolex">
-									<span class="swatch" style="background:#202020"/>
+									<span class="swatch" style="background:#202020"></span>
 									<span class="value">Black textured Tolex</span>
 								</strong>
 							</div>
 							<div class="spec">
 								<small>Grille</small>
 								<strong data-spec="grille" data-original="Silver &amp; black weave">
-									<span class="swatch" style="background:#b1b1b1"/>
+									<span class="swatch" style="background:#b1b1b1"></span>
 									<span class="value">Silver &amp; black weave</span>
 								</strong>
 							</div>
 							<div class="spec">
 								<small>Corner protection</small>
 								<strong data-spec="hardware" data-original="Nickel-plated steel">
-									<span class="swatch" style="background:#c5c5c5"/>
+									<span class="swatch" style="background:#c5c5c5"></span>
 									<span class="value">Nickel-plated steel</span>
 								</strong>
 							</div>
 							<div class="spec">
 								<small>Handles</small>
 								<strong>
-									<span class="swatch" style="background:#333"/>Black powder-coated finish</strong>
+									<span class="swatch" style="background:#333"></span>Black powder-coated finish</strong>
 							</div>
 							<p class="note">Digital design created in OpenSCAD, with materials and surface finishes developed in Blender.</p>
 						</section>
 						<section class="config" id="customize-panel" role="tabpanel" aria-labelledby="customize-tab" hidden><div class="eyebrow">Make it yours</div>
 						<h2>Customize your cabinet</h2>
 						<p class="intro-note">Try different finishes in real time.</p>
-						<div id="finish-options"/>
-						<button id="restore" disabled>Restore original finishes< button><p id="config-status" role="status">Waiting for model…</p>
-						<details id="material-debug" hidden><summary>Material diagnostics< summary><pre id="material-list"/>
+						<div id="finish-options"></div>
+						<button id="restore" disabled>Restore original finishes</button><p id="config-status" role="status">Waiting for model…</p>
+						<details id="material-debug" hidden><summary>Material diagnostics</summary><pre id="material-list"></pre>
 					</details>
 				</section>
 			</aside>
