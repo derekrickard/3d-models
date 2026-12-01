@@ -59,7 +59,7 @@ const original=new Map(),resolved=new Map();
 function applyFinish(group,index){
  const mats=resolved.get(group.id);if(!mats||mats.length!==group.names.length)return;
  const choice=group.choices[index];
- mats.forEach((material,i)=>{const p=material.pbrMetallicRoughness,o=original.get(material);p.setBaseColorFactor(choice[2]?choice[2][i]:o.color);p.setMetallicFactor(choice[3]??o.metallic);p.setRoughnessFactor(choice[4]??o.roughness);if(group.id==='grille' && o.sheen && typeof material.setSheenColorFactor==='function'){material.setSheenColorFactor(index===1?[0,0,0]:o.sheen)}});
+ mats.forEach((material,i)=>{const p=material.pbrMetallicRoughness,o=original.get(material);p.setBaseColorFactor(choice[2]?choice[2][i]:o.color);p.setMetallicFactor(choice[3]??o.metallic);p.setRoughnessFactor(choice[4]??o.roughness)});
  document.querySelectorAll(`[data-group="${group.id}"]`).forEach((b,i)=>b.setAttribute('aria-pressed',String(i===index)));
  const spec=document.querySelector(`[data-spec="${group.id}"]`);if(spec){spec.querySelector('.swatch').style.background=choice[1];spec.querySelector('.value').textContent=index===0?spec.dataset.original:(group.id==='grille'&&index===1?'Black weave':choice[0]+({tolex:' textured Tolex',grille:' & black weave',hardware:group.choices[index][0]==='Black'?' powder-coated finish':' finish'}[group.id]));}
 }
@@ -67,7 +67,7 @@ for(const group of groups){const field=document.createElement('fieldset');const 
 function initializeFinishes(){
  const materials=v.model?.materials;if(!materials)return;
  original.clear();resolved.clear();const missing=[];
- for(const m of materials){const p=m.pbrMetallicRoughness;original.set(m,{color:Array.from(p.baseColorFactor),metallic:p.metallicFactor,roughness:p.roughnessFactor,sheen:m.sheenColorFactor?Array.from(m.sheenColorFactor):null})}
+ for(const m of materials){const p=m.pbrMetallicRoughness;original.set(m,{color:Array.from(p.baseColorFactor),metallic:p.metallicFactor,roughness:p.roughnessFactor})}
  for(const group of groups){const mats=group.names.map(name=>{const found=materials.filter(m=>normalized(m.name||'')===normalized(name));return found.length===1?found[0]:null});const ok=mats.every(Boolean);if(ok)resolved.set(group.id,mats);else missing.push(group.label);document.querySelectorAll(`[data-group="${group.id}"]`).forEach(b=>b.disabled=!ok);if(ok)applyFinish(group,0)}
  restore.disabled=resolved.size===0;message.textContent=missing.length?'Some finish controls are unavailable: '+missing.join(', ')+'. See material diagnostics below.':'Choose any finish. Changes are a live preview.';
  document.querySelector('#material-debug').hidden=!missing.length;document.querySelector('#material-list').textContent=materials.map(m=>m.name||'(unnamed)').join('\n');
